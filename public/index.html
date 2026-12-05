@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeph Jannary Okoth | Software Builder & Founder</title>
-  
-  <!-- Google Fonts -->
+  <title>Jeph Jannary Okoth | Software Builder &amp; Founder</title>
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -18,8 +18,27 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#F4F6F9',
+            surface: '#FFFFFF',
+            ink: '#0F172A',
+            muted: '#475569',
+            subtle: '#64748B',
+            line: '#E2E8F0',
+            navy: {
+              dark: '#0A1628',
+              mid: '#0F2A6B',
+              royal: '#1642B8',
+            },
+            gold: {
+              DEFAULT: '#F59E0B',
+              light: '#FEF3C7',
+              text: '#B45309',
+              border: '#FDE68A'
+            }
           }
         }
       }
@@ -31,333 +50,366 @@
 
   <style>
     body {
-      background-color: #090d16;
-      color: #f8fafc;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.08), transparent 40%),
-        radial-gradient(#1e293b 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
+      background-color: #F4F6F9;
+      color: #0F172A;
     }
 
-    .glass-card {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.6);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .vp-header {
+      background: linear-gradient(135deg, #0A1628 0%, #0F2A6B 55%, #1642B8 100%);
+      border-bottom: 4px solid #F59E0B;
     }
 
-    .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(34, 211, 238, 0.45);
-      box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.15);
+    .vp-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    .vp-card:hover {
+      border-color: #94A3B8;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .vp-card-featured {
+      background-color: #FFFFFF;
+      border: 2px solid #0F172A;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="antialiased selection:bg-amber-100 selection:text-slate-900">
 
-  <!-- Sticky Navigation -->
-  <nav class="sticky top-0 z-50 bg-[#090d16]/85 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#about" class="font-bold text-lg tracking-tight text-white flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-        Jeph Jannary Okoth
+  <!-- Sticky Sub-Navigation -->
+  <nav class="sticky top-0 z-50 bg-[#0A1628]/95 backdrop-blur-sm border-b border-slate-800 text-white">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="#about" class="flex items-center gap-2.5 font-bold text-sm tracking-tight text-white">
+        <span class="w-7 h-7 rounded-md bg-gold text-slate-950 font-extrabold text-xs flex items-center justify-center shadow-sm">
+          JO
+        </span>
+        <span>Jeph Jannary Okoth</span>
       </a>
 
-      <!-- Desktop Menu -->
-      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-        <li><a href="#about" class="hover:text-cyan-400 transition-colors">About</a></li>
-        <li><a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a></li>
-        <li><a href="#experience" class="hover:text-cyan-400 transition-colors">Leadership</a></li>
-        <li><a href="#skills" class="hover:text-cyan-400 transition-colors">Competencies</a></li>
-        <li><a href="#education" class="hover:text-cyan-400 transition-colors">Education</a></li>
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <li><a href="#about" class="hover:text-white transition-colors">Overview</a></li>
+        <li><a href="#projects" class="hover:text-white transition-colors">Systems &amp; Projects</a></li>
+        <li><a href="#experience" class="hover:text-white transition-colors">Leadership</a></li>
+        <li><a href="#skills" class="hover:text-white transition-colors">Competencies</a></li>
+        <li><a href="#education" class="hover:text-white transition-colors">Education</a></li>
         <li>
-          <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition-all">
+          <a href="#contact" class="px-3 py-1.5 rounded bg-gold text-slate-950 font-bold hover:bg-amber-400 transition-colors">
             Contact
           </a>
         </li>
       </ul>
 
       <!-- Mobile Menu Button -->
-      <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden text-slate-300 hover:text-cyan-400 p-1">
-        <i data-lucide="menu" class="w-6 h-6"></i>
+      <button id="menu-btn" aria-label="Toggle Menu" class="md:hidden text-slate-200 hover:text-white p-1">
+        <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#090d16] px-6 py-4">
-      <ul class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <li><a href="#about" class="block py-1 hover:text-cyan-400">About</a></li>
-        <li><a href="#projects" class="block py-1 hover:text-cyan-400">Projects</a></li>
-        <li><a href="#experience" class="block py-1 hover:text-cyan-400">Leadership</a></li>
-        <li><a href="#skills" class="block py-1 hover:text-cyan-400">Competencies</a></li>
-        <li><a href="#education" class="block py-1 hover:text-cyan-400">Education</a></li>
-        <li><a href="#contact" class="block py-1 text-cyan-400">Contact</a></li>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#0A1628] px-6 py-4">
+      <ul class="flex flex-col gap-3 text-sm font-medium text-slate-200">
+        <li><a href="#about" class="block py-1 hover:text-gold">Overview</a></li>
+        <li><a href="#projects" class="block py-1 hover:text-gold">Systems &amp; Projects</a></li>
+        <li><a href="#experience" class="block py-1 hover:text-gold">Leadership</a></li>
+        <li><a href="#skills" class="block py-1 hover:text-gold">Competencies</a></li>
+        <li><a href="#education" class="block py-1 hover:text-gold">Education</a></li>
+        <li><a href="#contact" class="block py-1 text-gold font-semibold">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-6 py-12 space-y-24">
-
-    <!-- Hero / Profile Section -->
-    <section id="about" class="space-y-6 pt-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-medium border border-cyan-500/20">
-        <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Computer Science Undergraduate &bull; Software Builder &bull; Founder
+  <!-- Executive Royal Navy & Gold Banner -->
+  <header id="about" class="vp-header text-white">
+    <div class="max-w-5xl mx-auto px-6 py-12 sm:py-16 space-y-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-gold text-slate-950 font-extrabold text-lg flex items-center justify-center shadow">
+          JO
+        </div>
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Jeph Jannary Okoth
+            </h1>
+            <span class="px-2.5 py-0.5 rounded bg-white/10 border border-amber-400/50 text-amber-300 text-[11px] font-mono font-semibold uppercase tracking-wider">
+              FOUNDER &amp; SOFTWARE BUILDER
+            </span>
+          </div>
+          <p class="text-blue-100 text-sm sm:text-base font-medium">
+            Practical, High-Reliability Digital Infrastructure &bull; Mombasa, Kenya
+          </p>
+        </div>
       </div>
 
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
-        Practical, high-reliability <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">digital infrastructure.</span>
-      </h1>
-
-      <p class="text-slate-400 text-base sm:text-lg max-w-3xl leading-relaxed">
+      <p class="text-slate-200 text-sm sm:text-base max-w-3xl leading-relaxed">
         Computer Science undergraduate, software builder, and founder focused on practical, high-reliability digital infrastructure for humanitarian response, logistics optimization, and financial inclusion. Experienced in building civic-utility applications for the Kenya Red Cross, engineering algorithmic port-logistics systems, and leading community-level technical education.
       </p>
 
-      <!-- Action Buttons & Location -->
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a href="mailto:jeffjannaryokoth01@gmail.com" class="inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-500 text-slate-950 font-semibold rounded-lg hover:bg-cyan-400 transition-colors text-sm">
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="mailto:jeffjannaryokoth01@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 bg-gold text-slate-950 font-bold rounded-lg hover:bg-amber-400 transition-colors text-xs sm:text-sm shadow-sm">
           <i data-lucide="mail" class="w-4 h-4"></i> Get in Touch
         </a>
-        <button id="copy-email-btn" data-email="jeffjannaryokoth01@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-800/80 text-slate-200 hover:text-cyan-400 rounded-lg border border-slate-700 hover:border-cyan-500/50 transition-colors text-sm">
-          <i data-lucide="copy" class="w-4 h-4 text-cyan-400"></i> <span id="copy-email-text">Copy Email</span>
+        <button id="copy-email-btn" data-email="jeffjannaryokoth01@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 text-white hover:bg-white/15 rounded-lg border border-white/20 transition-colors text-xs sm:text-sm font-medium">
+          <i data-lucide="copy" class="w-4 h-4 text-amber-300"></i> <span id="copy-email-text">Copy Email</span>
         </button>
-        <a href="https://github.com/JANNARYO1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-800/80 text-slate-200 hover:text-cyan-400 rounded-lg border border-slate-700 hover:border-cyan-500/50 transition-colors text-sm">
-          <i data-lucide="github" class="w-4 h-4 text-cyan-400"></i> GitHub
+        <a href="https://github.com/JANNARYO1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 text-white hover:bg-white/15 rounded-lg border border-white/20 transition-colors text-xs sm:text-sm font-medium">
+          <i data-lucide="github" class="w-4 h-4 text-amber-300"></i> GitHub
         </a>
-        <a href="https://www.linkedin.com/in/jeph-okoth-429083417?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-800/80 text-slate-200 hover:text-cyan-400 rounded-lg border border-slate-700 hover:border-cyan-500/50 transition-colors text-sm">
-          <i data-lucide="linkedin" class="w-4 h-4 text-cyan-400"></i> LinkedIn
+        <a href="https://www.linkedin.com/in/jeph-okoth-429083417?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 text-white hover:bg-white/15 rounded-lg border border-white/20 transition-colors text-xs sm:text-sm font-medium">
+          <i data-lucide="linkedin" class="w-4 h-4 text-amber-300"></i> LinkedIn
         </a>
-        <div class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900/60 text-slate-400 rounded-lg border border-slate-800 text-sm">
-          <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> Mombasa, Kenya
-        </div>
       </div>
-    </section>
+    </div>
+  </header>
 
-    <!-- Selected Projects Section -->
-    <section id="projects" class="space-y-6 reveal">
-      <h2 class="text-2xl font-bold border-l-4 border-cyan-400 pl-3">Selected Public-Benefit &amp; Systems Projects</h2>
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-6 py-12 space-y-14">
 
-      <div class="space-y-6">
-        <!-- Flagship Project: VeriPay Guard -->
-        <div class="glass-card p-6 sm:p-8 rounded-xl space-y-5">
-          <div class="flex flex-wrap justify-between items-start gap-3">
-            <div>
+    <!-- Selected Public-Benefit & Systems Projects -->
+    <section id="projects" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-muted">Selected Public-Benefit &amp; Systems Projects</h2>
+        <span class="text-xs font-mono font-semibold text-subtle">PRODUCTION &amp; RESEARCH</span>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Flagship System: VeriPay Guard (Selected Navy-Border Card Style) -->
+        <article class="vp-card-featured p-6 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-line pb-4">
+            <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2.5">
-                <h3 class="text-2xl font-bold text-white">VeriPay Guard</h3>
-                <span class="px-3 py-1 bg-cyan-500/15 text-cyan-400 text-xs font-mono font-semibold rounded-full border border-cyan-500/30">
-                  1st Place &bull; Nov 2026 Mini-Hackathon &amp; Builders Challenge (BFSI)
+                <h3 class="text-lg sm:text-xl font-bold text-ink">1. VeriPay Guard</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold uppercase tracking-wide">
+                  1st Place Winner
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold uppercase tracking-wide">
+                  BFSI Middleware
                 </span>
               </div>
-              <p class="text-xs font-mono text-slate-400 mt-1.5">
+              <p class="text-xs font-mono text-subtle">
                 AI-Driven Pre-Settlement Escrow Verification, KYC Alignment &amp; Multimodal Payment Forensics Middleware
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5">
-              <a href="https://veripay-guard.web.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-cyan-500 text-slate-950 font-semibold rounded-lg hover:bg-cyan-400 transition-colors text-xs">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="https://veripay-guard.web.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-navy-mid text-white font-semibold rounded-lg hover:bg-navy-royal transition-colors text-xs">
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Console
               </a>
-              <a href="https://github.com/JANNARYO1/Veripay_guard" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400 font-semibold rounded-lg transition-colors text-xs">
-                <i data-lucide="github" class="w-3.5 h-3.5 text-cyan-400"></i> Source Code
+              <a href="https://github.com/JANNARYO1/Veripay_guard" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-canvas text-ink border border-line hover:bg-slate-100 font-semibold rounded-lg transition-colors text-xs">
+                <i data-lucide="github" class="w-3.5 h-3.5 text-muted"></i> Source Code
               </a>
             </div>
           </div>
 
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Independent, event-driven payment and escrow middleware operating between commercial order layers and payment settlement rails (M-Pesa Daraja, Airtel Money, Bank RTGS, and P2P crypto escrow engines) to eliminate third-party triangulation scams, doctored payment receipts, and social-engineering payment coercion before settlement finality occurs.
+          <p class="text-sm text-muted leading-relaxed">
+            Independent, event-driven payment and escrow middleware operating between commercial order layers and payment settlement rails (M-Pesa Daraja, Airtel Money, Bank RTGS, and P2P crypto escrow engines) to eliminate third-party triangulation scams, doctored payment receipts, and social-engineering payment coercion before settlement finality occurs. Awarded 1st place at the November 2026 Mini-Hackathon and validated at The Builders Challenge (BFSI Track).
           </p>
 
-          <!-- Four-Stage Pipeline Highlights -->
+          <!-- Endpoint Box (Matching VeriPay Guard's Endpoint Field) -->
+          <div class="p-3.5 rounded-lg bg-canvas border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Protocol &amp; Live Console</span>
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-mono font-semibold">ISO-ESCROW-V2</span>
+            </div>
+            <a href="https://veripay-guard.web.app" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-ink font-medium hover:text-navy-royal">
+              https://veripay-guard.web.app
+            </a>
+          </div>
+
+          <!-- Four-Stage Pipeline Matrix -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="p-3.5 rounded-lg bg-slate-900/70 border border-slate-800">
-              <span class="font-mono font-semibold text-cyan-400 block mb-1">01. Deterministic Screening (&lt;15ms)</span>
-              <span class="text-slate-400">Validates 10-character M-Pesa receipt syntax, exact settlement amounts, balance arithmetic, and TransID replay prevention.</span>
+            <div class="p-3.5 rounded-lg bg-canvas border border-line">
+              <span class="font-mono font-bold text-ink block mb-1">01. Deterministic Screening (&lt;15ms)</span>
+              <span class="text-muted leading-relaxed">Validates 10-character M-Pesa receipt syntax, exact settlement amounts, balance arithmetic, and TransID replay prevention.</span>
             </div>
-            <div class="p-3.5 rounded-lg bg-slate-900/70 border border-slate-800">
-              <span class="font-mono font-semibold text-cyan-400 block mb-1">02. Entity &amp; KYC Alignment</span>
-              <span class="text-slate-400">Fuzzy-matches originating payer names from telco/bank callbacks against registered buyer KYC profiles to block third-party deposits.</span>
+            <div class="p-3.5 rounded-lg bg-canvas border border-line">
+              <span class="font-mono font-bold text-ink block mb-1">02. Entity &amp; KYC Alignment</span>
+              <span class="text-muted leading-relaxed">Fuzzy-matches originating payer names from telco/bank callbacks against registered buyer KYC profiles to block third-party deposits.</span>
             </div>
-            <div class="p-3.5 rounded-lg bg-slate-900/70 border border-slate-800">
-              <span class="font-mono font-semibold text-cyan-400 block mb-1">03. Multimodal Forensics (~800ms)</span>
-              <span class="text-slate-400">Uses Google Gemini vision and NLP to inspect screenshot pixel integrity, font consistency, and chat coercion cues.</span>
+            <div class="p-3.5 rounded-lg bg-canvas border border-line">
+              <span class="font-mono font-bold text-ink block mb-1">03. Multimodal Forensics (~800ms)</span>
+              <span class="text-muted leading-relaxed">Uses Google Gemini vision and NLP to inspect screenshot pixel integrity, font consistency, and chat coercion cues.</span>
             </div>
-            <div class="p-3.5 rounded-lg bg-slate-900/70 border border-slate-800">
-              <span class="font-mono font-semibold text-cyan-400 block mb-1">04. ISO-ESCROW-V2 Risk Directives</span>
-              <span class="text-slate-400">Outputs a composite 0–100 risk index and structured <code class="text-slate-200">APPROVE</code>, <code class="text-slate-200">HOLD</code>, or <code class="text-slate-200">REJECT</code> response via <code class="text-slate-200">POST /v1/verify</code>.</span>
+            <div class="p-3.5 rounded-lg bg-canvas border border-line">
+              <span class="font-mono font-bold text-ink block mb-1">04. Structured Risk Directives</span>
+              <span class="text-muted leading-relaxed">Outputs a composite 0–100 risk index and <code class="font-mono text-ink bg-white px-1 border border-line rounded">APPROVE</code>, <code class="font-mono text-ink bg-white px-1 border border-line rounded">HOLD</code>, or <code class="font-mono text-ink bg-white px-1 border border-line rounded">REJECT</code> directive via <code class="font-mono text-ink bg-white px-1 border border-line rounded">POST /v1/verify</code>.</span>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-2 text-xs font-mono pt-1">
-            <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Google Cloud Run</span>
-            <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Firebase / Firestore</span>
-            <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Gemini Multimodal AI</span>
-            <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">M-Pesa Daraja API</span>
-            <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Airtel Money OpenAPI</span>
-            <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">REST API / JSON</span>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 bg-canvas text-muted rounded border border-line">Google Cloud Run</span>
+            <span class="px-2.5 py-1 bg-canvas text-muted rounded border border-line">Firebase / Firestore</span>
+            <span class="px-2.5 py-1 bg-canvas text-muted rounded border border-line">Gemini Multimodal AI</span>
+            <span class="px-2.5 py-1 bg-canvas text-muted rounded border border-line">M-Pesa Daraja API</span>
+            <span class="px-2.5 py-1 bg-canvas text-muted rounded border border-line">Airtel Money OpenAPI</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Secondary Projects Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Secondary Systems Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Port Logistics Optimization System -->
-          <div class="glass-card p-6 rounded-xl space-y-4 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                  <i data-lucide="ship" class="w-5 h-5"></i>
-                </div>
-                <span class="text-xs font-mono text-slate-400">Final-Year CS Project</span>
+          <article class="vp-card p-6 space-y-4 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-ink">2. Port Logistics Optimization System</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold uppercase tracking-wide shrink-0">
+                  Final-Year Project
+                </span>
               </div>
-              <h3 class="text-lg font-bold text-white">Port Logistics Optimization System</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 Designing an integrated port operations and inland transport scheduling platform incorporating Stochastic Berth Allocation models to handle vessel arrival uncertainty, alongside Time-Dependent A* routing algorithms to optimize cargo dispatch and transit efficiency under dynamic traffic conditions.
               </p>
             </div>
-            <div class="flex flex-wrap gap-2 text-xs font-mono pt-2">
-              <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Stochastic Berth Allocation</span>
-              <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Time-Dependent A*</span>
-              <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Supply-Chain Logistics</span>
+            <div class="flex flex-wrap gap-1.5 text-xs font-mono pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-canvas text-muted rounded border border-line">Stochastic Berth Allocation</span>
+              <span class="px-2 py-0.5 bg-canvas text-muted rounded border border-line">Time-Dependent A*</span>
+              <span class="px-2 py-0.5 bg-canvas text-muted rounded border border-line">Supply-Chain Logistics</span>
             </div>
-          </div>
+          </article>
 
           <!-- Kenya Red Cross Digital Tools & LinkFinder -->
-          <div class="glass-card p-6 rounded-xl space-y-4 flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                  <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-                </div>
-                <span class="text-xs font-mono text-slate-400">Humanitarian &amp; Civic Tech</span>
+          <article class="vp-card p-6 space-y-4 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-ink">3. Kenya Red Cross Digital Tools &amp; LinkFinder</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold uppercase tracking-wide shrink-0">
+                  Civic Tech
+                </span>
               </div>
-              <h3 class="text-lg font-bold text-white">Kenya Red Cross Digital Tools &amp; LinkFinder</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">
+              <p class="text-sm text-muted leading-relaxed">
                 Developed practical software tools supporting Kenya Red Cross humanitarian coordination and field workflows, including LinkFinder to streamline resource and information discovery. Engineered resilient user interfaces and lightweight data workflows suited for low-latency field operations.
               </p>
             </div>
-            <div class="flex flex-wrap gap-2 text-xs font-mono pt-2">
-              <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Humanitarian Tech</span>
-              <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Low-Latency Workflows</span>
-              <span class="px-2.5 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700">Resilient UI</span>
+            <div class="flex flex-wrap gap-1.5 text-xs font-mono pt-2 border-t border-line">
+              <span class="px-2 py-0.5 bg-canvas text-muted rounded border border-line">Humanitarian Tech</span>
+              <span class="px-2 py-0.5 bg-canvas text-muted rounded border border-line">Low-Latency Workflows</span>
+              <span class="px-2 py-0.5 bg-canvas text-muted rounded border border-line">Resilient UI</span>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Experience & Leadership Section -->
-    <section id="experience" class="space-y-6 reveal">
-      <h2 class="text-2xl font-bold border-l-4 border-cyan-400 pl-3">Experience &amp; Leadership</h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Oversight Holding Limited -->
-        <div class="glass-card p-6 rounded-xl space-y-4">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs font-mono text-cyan-400">April 2025 – Present</span>
-            <h3 class="text-xl font-bold text-white">Founder &amp; Chief Executive Officer</h3>
-            <p class="text-sm text-slate-400 font-medium">Oversight Holding Limited &mdash; Mombasa, Kenya</p>
+    <!-- Experience & Leadership -->
+    <section id="experience" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-muted">Experience &amp; Leadership</h2>
+        <span class="text-xs font-mono font-semibold text-subtle">EXECUTIVE &amp; COMMUNITY</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="vp-card p-6 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-ink">Founder &amp; Chief Executive Officer</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono font-bold">
+              APR 2025 – PRESENT
+            </span>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">
+          <p class="text-xs font-semibold text-navy-royal">Oversight Holding Limited &mdash; Mombasa, Kenya</p>
+          <p class="text-sm text-muted leading-relaxed pt-1">
             Founded and direct technology strategy, product execution, and systems development for Oversight Holding Limited. Lead architecture and delivery of applied software solutions across operational logistics, verification workflows, and scalable digital platforms.
           </p>
         </div>
 
-        <!-- Technical University of Mombasa -->
-        <div class="glass-card p-6 rounded-xl space-y-4">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs font-mono text-cyan-400">November 2025 – Present</span>
-            <h3 class="text-xl font-bold text-white">Student Leader &amp; Community Educator</h3>
-            <p class="text-sm text-slate-400 font-medium">Technical University of Mombasa (TUM) &mdash; Mombasa, Kenya</p>
+        <div class="vp-card p-6 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-ink">Student Leader &amp; Community Educator</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-mono font-bold">
+              NOV 2025 – PRESENT
+            </span>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">
+          <p class="text-xs font-semibold text-navy-royal">Technical University of Mombasa (TUM) &mdash; Mombasa, Kenya</p>
+          <p class="text-sm text-muted leading-relaxed pt-1">
             Organize peer technical mentorship, collaborative engineering workshops, and student developer initiatives across the campus community. Bridge classroom computer science theory with hands-on software engineering and community problem-solving.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Core Competencies Section -->
-    <section id="skills" class="space-y-6 reveal">
-      <h2 class="text-2xl font-bold border-l-4 border-cyan-400 pl-3">Core Competencies</h2>
+    <!-- Core Competencies -->
+    <section id="skills" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-muted">Core Competencies</h2>
+        <span class="text-xs font-mono font-semibold text-subtle">TECHNICAL &amp; DOMAIN</span>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Engineering & Algorithms -->
-        <div class="glass-card p-6 rounded-xl space-y-4">
-          <h3 class="text-lg font-semibold text-cyan-400 flex items-center gap-2">
-            <i data-lucide="cpu" class="w-5 h-5"></i> Engineering &amp; Algorithms
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="vp-card p-6 space-y-3">
+          <h3 class="text-sm font-bold text-ink flex items-center gap-2">
+            <i data-lucide="cpu" class="w-4 h-4 text-navy-royal"></i> Engineering &amp; Algorithms
           </h3>
-          <ul class="space-y-2.5 text-sm text-slate-300">
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> Full-Stack Web Development</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> System Architecture &amp; API Design</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> Stochastic Modeling</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> Heuristic Pathfinding (Time-Dependent A*)</li>
+          <ul class="space-y-2 text-sm text-muted">
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Full-Stack Web Development</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> System Architecture &amp; API Design</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Stochastic Modeling</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Heuristic Pathfinding (Time-Dependent A*)</li>
           </ul>
         </div>
 
-        <!-- Domain Focus -->
-        <div class="glass-card p-6 rounded-xl space-y-4">
-          <h3 class="text-lg font-semibold text-cyan-400 flex items-center gap-2">
-            <i data-lucide="layers" class="w-5 h-5"></i> Domain Focus
+        <div class="vp-card p-6 space-y-3">
+          <h3 class="text-sm font-bold text-ink flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-navy-royal"></i> Domain Focus
           </h3>
-          <ul class="space-y-2.5 text-sm text-slate-300">
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> Payment Verification Systems</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> Maritime &amp; Supply-Chain Logistics</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> Humanitarian &amp; Civic Technology</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i> Community Tech Education</li>
+          <ul class="space-y-2 text-sm text-muted">
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Payment Verification Systems</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Maritime &amp; Supply-Chain Logistics</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Humanitarian &amp; Civic Technology</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Community Tech Education</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="space-y-6 reveal">
-      <h2 class="text-2xl font-bold border-l-4 border-cyan-400 pl-3">Education</h2>
-      
-      <div class="glass-card p-6 sm:p-8 rounded-xl space-y-3">
+    <!-- Education -->
+    <section id="education" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-muted">Education</h2>
+        <span class="text-xs font-mono font-semibold text-subtle">ACADEMIC CREDENTIALS</span>
+      </div>
+
+      <div class="vp-card p-6 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 class="font-bold text-xl text-white">Bachelor of Science in Computer Science</h3>
-            <p class="text-cyan-400 text-sm font-medium">Technical University of Mombasa (TUM) &mdash; Mombasa, Kenya</p>
+            <h3 class="font-bold text-base text-ink">Bachelor of Science in Computer Science</h3>
+            <p class="text-navy-royal text-xs font-semibold mt-0.5">Technical University of Mombasa (TUM) &mdash; Mombasa, Kenya</p>
           </div>
-          <span class="text-xs font-mono font-medium px-3 py-1 bg-slate-800/90 text-slate-300 rounded-full border border-slate-700 w-fit">
+          <span class="px-2.5 py-1 rounded bg-canvas text-muted border border-line text-xs font-mono font-medium w-fit">
             Expected Graduation: 2027
           </span>
         </div>
-        <div class="pt-3 border-t border-slate-800">
-          <p class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Focus Areas</p>
-          <p class="text-sm text-slate-400 mt-1">
+        <div class="pt-3 border-t border-line">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-subtle">Focus Areas</p>
+          <p class="text-sm text-muted mt-1">
             Algorithms &amp; Optimization, Distributed &amp; Web Systems, Applied Software Engineering.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="glass-card p-8 sm:p-10 rounded-2xl text-center space-y-5 reveal">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Let's Connect</h2>
-      <p class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
-        Interested in payment verification systems, logistics optimization, or software engineering collaboration? Reach out directly.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4 pt-2">
-        <a href="mailto:jeffjannaryokoth01@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500 text-slate-950 font-semibold rounded-lg hover:bg-cyan-400 transition-colors text-sm">
+    <!-- Direct Contact -->
+    <section id="contact" class="vp-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-xl">
+        <h2 class="text-lg font-bold text-ink">Direct Inquiries &amp; Collaboration</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Available for discussions on payment verification infrastructure, logistics optimization systems, and software engineering initiatives.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a href="mailto:jeffjannaryokoth01@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 bg-navy-mid text-white font-semibold rounded-lg hover:bg-navy-royal transition-colors text-xs sm:text-sm">
           <i data-lucide="mail" class="w-4 h-4"></i> jeffjannaryokoth01@gmail.com
         </a>
-        <a href="https://github.com/JANNARYO1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400 font-semibold rounded-lg transition-colors text-sm">
-          <i data-lucide="github" class="w-4 h-4 text-cyan-400"></i> github.com/JANNARYO1
+        <a href="https://github.com/JANNARYO1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas text-ink border border-line hover:bg-slate-100 font-semibold rounded-lg transition-colors text-xs sm:text-sm">
+          <i data-lucide="github" class="w-4 h-4 text-muted"></i> GitHub
         </a>
-        <a href="https://www.linkedin.com/in/jeph-okoth-429083417?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-400 hover:text-cyan-400 font-semibold rounded-lg transition-colors text-sm">
-          <i data-lucide="linkedin" class="w-4 h-4 text-cyan-400"></i> LinkedIn Profile
+        <a href="https://www.linkedin.com/in/jeph-okoth-429083417?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-canvas text-ink border border-line hover:bg-slate-100 font-semibold rounded-lg transition-colors text-xs sm:text-sm">
+          <i data-lucide="linkedin" class="w-4 h-4 text-muted"></i> LinkedIn
         </a>
       </div>
     </section>
@@ -365,8 +417,11 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
-    <p>&copy; 2026 Jeph Jannary Okoth. Mombasa, Kenya.</p>
+  <footer class="border-t border-line bg-white py-6">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-subtle">
+      <p>&copy; 2026 Jeph Jannary Okoth. All rights reserved.</p>
+      <p class="font-mono">Mombasa, Kenya</p>
+    </div>
   </footer>
 
   <!-- Interactive Scripts -->
@@ -390,23 +445,12 @@
         const email = copyBtn.getAttribute("data-email");
         try {
           await navigator.clipboard.writeText(email);
-          copyText.textContent = "Copied!";
+          copyText.textContent = "Copied";
           setTimeout(() => { copyText.textContent = "Copy Email"; }, 2000);
         } catch (err) {
           copyText.textContent = email;
         }
       });
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     });
   </script>
 </body>
